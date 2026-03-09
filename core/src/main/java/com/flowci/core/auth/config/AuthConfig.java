@@ -18,6 +18,7 @@ package com.flowci.core.auth.config;
 
 import com.flowci.core.agent.domain.AgentAction;
 import com.flowci.core.agent.domain.AgentHostAction;
+import com.flowci.core.apitoken.domain.ApiTokenAction;
 import com.flowci.core.auth.domain.PermissionMap;
 import com.flowci.core.common.domain.Settings;
 import com.flowci.core.config.domain.ConfigAction;
@@ -42,6 +43,7 @@ public class AuthConfig {
         PermissionMap permissionMap = new PermissionMap();
 
         // admin
+        permissionMap.add(User.Role.Admin, ApiTokenAction.ALL);
         permissionMap.add(User.Role.Admin, FlowAction.ALL);
         permissionMap.add(User.Role.Admin, JobAction.ALL);
         permissionMap.add(User.Role.Admin, SecretActions.ALL);
